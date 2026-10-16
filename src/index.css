@@ -351,3 +351,30 @@ h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: #1e3a7a;
 }
+
+/* Executive visual refresh: preserve original media and interactions. */
+body{background:#fff;font-family:Manrope,Inter,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:Manrope,Inter,Arial,sans-serif;letter-spacing:-.035em}
+h1{font-weight:500!important}h2{font-weight:600!important}
+.glass-nav{background:rgba(255,255,255,.97)!important;box-shadow:none!important;border-bottom:1px solid #e1e6ee}
+.nav-button{border-radius:6px!important;box-shadow:none!important}
+.eticpro-hero{background:#0c1b2c;color:#fff}
+.eticpro-hero .hero-mesh,.eticpro-hero .absolute.inset-0.z-0{display:none}
+.eticpro-hero h1{color:#fff;max-width:650px;font-size:clamp(2.6rem,4.7vw,4.3rem);line-height:1.09}
+.eticpro-hero header p{color:#bbc8d6;font-size:1rem;line-height:1.9}
+.eticpro-hero .eyebrow-chip{background:transparent;color:#bdeddc;border:0;padding-left:0;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:none}
+.eticpro-hero .glass-card{border-radius:8px!important;background:#13283f;box-shadow:none;border:1px solid #30465e}
+.eticpro-hero .glass-card .text-blue-800{color:#bdeddc;font-size:1.25rem}
+.eticpro-hero .glass-card .text-slate-600{color:#b8c8d9;font-size:.75rem}
+.eticpro-hero .section-divider{border:0}
+.eticpro-hero .rounded-\[26px\]{border-radius:5px}
+#clients figure{border-radius:8px;box-shadow:none;background:#f5f7f9}
+#ventajas{background:#0c1b2c}#ventajas .blur-\[120px\]{display:none}
+#ventajas button{border-radius:6px}#ventajas .rounded-3xl{border-radius:8px}
+#contacto{background:#eaf3ef}#contacto .blur-3xl{display:none}#contacto .rounded-\[32px\]{border-radius:8px;box-shadow:none}
+.business-content{--ink:#101f33;--navy:#0c1b2c;--blue:#285ee8;--mint:#bdeddc;--muted:#627085;--line:#dfe5eb}
+.business-content h2{font-weight:500!important}.business-content input[type=number]{appearance:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{scroll-behavior:auto!important}}
+
+/* Focused buyer journey */
+.hero-secondary{background:transparent;border:1px solid #718198;color:#fff;white-space:normal}.eticpro-hero .section-divider{padding-top:1rem}.eticpro-hero h1{font-size:clamp(2.4rem,4.2vw,3.8rem);max-width:650px}.business-questions{padding:70px 32px;background:#f5f7f9}.business-questions h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.25;font-weight:500}.section-kicker{font-size:10px;color:#285ee8;font-weight:800;letter-spacing:2px;margin-bottom:20px}.question-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:35px}.question-grid article{border-top:1px solid #d9e1e9;padding-top:20px}.question-grid span{font-size:11px;color:#285ee8}.question-grid h3{font-size:20px;line-height:1.6;margin-top:14px;font-weight:500}.questions-close{color:#627085;font-size:14px;line-height:1.9;margin-top:30px;max-width:700px}.module-benefit{color:#dce8f5;font-size:17px;line-height:1.7;margin:20px 0}.testimonial-section{background:#fff}.testimonial-section figure{margin-top:0;max-width:1050px;border-radius:8px;background:#f5f7f9;box-shadow:none}.business-content .compact-ecosystem details{border-top:1px solid #d3dde7;padding-top:22px}.business-content .compact-ecosystem summary{display:flex;justify-content:space-between;font-size:14px;cursor:pointer;list-style:none}.business-content .compact-ecosystem .ecosystemlist{margin-top:25px}.business-content #costo{padding-bottom:35px}.business-content #calculadora{padding-top:55px}#clients{padding-top:38px;padding-bottom:38px}#clients h2{font-size:1.35rem}#clients p{margin-bottom:26px}@media(max-width:650px){.business-questions{padding:50px 23px}.question-grid{grid-template-columns:1fr;gap:20px}.eticpro-hero h1{font-size:2.6rem}}

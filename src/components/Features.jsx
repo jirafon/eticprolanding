@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+
 // Icon paths (inline SVGs keep bundle light)
 const icons = {
   campaigns: (
@@ -38,17 +39,19 @@ const icons = {
 };
 
 const KeyFeatures = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isSpanish=(i18n.resolvedLanguage||i18n.language||'es').startsWith('es');
+  const benefits={campaigns:'Promueve la cultura de cumplimiento y registra la participación.',repository:'Mantén las políticas disponibles para quienes deben conocerlas.',conflicts:'Reúne declaraciones y facilita su revisión.',transfers:'Gestiona solicitudes y conserva sus respaldos.',meetings:'Registra las interacciones relevantes para tu programa.',dueDiligence:'Ordena la información de tus contrapartes para su evaluación.',complaints:'Recibe denuncias y gestiona su seguimiento.',activity:'Consulta la actividad registrada en la plataforma.'};
 
   const modules = [
-    { key: 'campaigns',    preview: '/modules/campvid.jpg',          icon: icons.campaigns   },
-    { key: 'repository',   preview: '/modules/repo.jpg',             icon: icons.repository  },
-    { key: 'conflicts',    preview: '/modules/declaracionesvid.jpg', icon: icons.conflicts   },
-    { key: 'transfers',    preview: '/modules/transferenciavid.jpg', icon: icons.transfers   },
-    { key: 'meetings',     preview: '/modules/reuniones.jpg',        icon: icons.meetings    },
-    { key: 'dueDiligence', preview: '/modules/diligenciavid.jpg',    icon: icons.dueDiligence},
-    { key: 'complaints',   preview: '/modules/denuncias.jpg',        icon: icons.complaints  },
-    { key: 'activity',     preview: '/modules/actividadvid.jpg',     icon: icons.activity    },
+    { key: 'campaigns',    preview: '/modules/campvid.jpg', video: '/modules/animated/campvid.mp4',          icon: icons.campaigns   },
+    { key: 'repository',   preview: '/modules/repo.jpg', video: '/modules/animated/repo.mp4',             icon: icons.repository  },
+    { key: 'conflicts',    preview: '/modules/declaracionesvid.jpg', video: '/modules/animated/declaracionesvid.mp4', icon: icons.conflicts   },
+    { key: 'transfers',    preview: '/modules/transferenciavid.jpg', video: '/modules/animated/transferenciavid.mp4', icon: icons.transfers   },
+    { key: 'meetings',     preview: '/modules/reuniones.jpg', video: '/modules/animated/reuniones.mp4',        icon: icons.meetings    },
+    { key: 'dueDiligence', preview: '/modules/diligenciavid.jpg', video: '/modules/animated/diligenciavid.mp4',    icon: icons.dueDiligence},
+    { key: 'complaints',   preview: '/modules/denuncias.jpg', video: '/modules/animated/denuncias.mp4',        icon: icons.complaints  },
+    { key: 'activity',     preview: '/modules/actividadvid.jpg', video: '/modules/animated/actividadvid.mp4',     icon: icons.activity    },
   ];
 
   const [active, setActive] = useState(modules[0]);
@@ -140,15 +143,9 @@ const KeyFeatures = () => {
                   <span className="text-xs text-white/20">app.eticpro.com</span>
                 </div>
               </div>
-              <img
-                key={active.preview}
-                src={active.preview}
-                alt={`${t('features.previewHint')}: ${t(`features.${active.key}`)}`}
-                className="w-full h-auto rounded-b-2xl"
-                loading="lazy"
-                decoding="async"
-              />
+              <video key={active.video} src={active.video} poster={active.preview} autoPlay muted loop playsInline controls preload="metadata" aria-label={`${t('features.previewHint')}: ${t(`features.${active.key}`)}`} className="w-full h-auto rounded-b-2xl" />
             </div>
+            {isSpanish && <p className="module-benefit">{benefits[active.key]}</p>}
             <p className="mt-4 text-sm text-white/50 px-1">
               {t('features.previewHint')}: {t(`features.${active.key}`)}
             </p>

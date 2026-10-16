@@ -1,12 +1,13 @@
 // App.js
 import React from 'react';
+import BusinessContext from './components/BusinessContext';
 import { useTranslation } from 'react-i18next';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import Features from './components/Features';
-import Help from './components/Help';
-import Centre from './components/centre';
+import BusinessQuestions from './components/BusinessQuestions';
+import Testimonial from './components/Testimonial';
 import Clients from './components/Clients';
 import Hero from './components/Hero';
 import FinalCta from './components/FinalCta';
@@ -31,9 +32,10 @@ function App() {
       <main>
         <Hero />
         <Clients />
-        <Help />
+        <BusinessQuestions />
         <Features />
-        <Centre />
+        <Testimonial />
+        <BusinessContext />
         <Faq />
         <FinalCta />
       </main>

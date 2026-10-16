@@ -7,7 +7,8 @@ import ReadinessQuizModal from './ReadinessQuizModal';
 const YOUTUBE_ID = 'DURPwY7KBEY';
 
 const Hero = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isSpanish = (i18n.resolvedLanguage || i18n.language || "es").startsWith("es");
   const [showReadinessQuiz, setShowReadinessQuiz] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
@@ -17,7 +18,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="inicio" className="inicio relative overflow-hidden pt-28 md:pt-36 scroll-mt-24" role="banner" aria-label="Página principal">
+    <section id="inicio" className="eticpro-hero inicio relative overflow-hidden pt-28 md:pt-36 scroll-mt-24" role="banner" aria-label="Página principal">
       <div className="absolute inset-0 z-0 hero-mesh"></div>
       <div className="absolute inset-0 z-0 opacity-[0.12] mix-blend-multiply">
         <img
@@ -52,35 +53,10 @@ const Hero = () => {
               >
                 {t('hero.contactButton')}
               </button>
-              <button
-                onClick={() => setShowReadinessQuiz(true)}
-                className="nav-button bg-white/80 border border-slate-200 text-slate-800 text-base font-semibold shadow-[0_16px_40px_rgba(15,32,74,0.08)] hover:bg-white"
-              >
-                {t('readinessQuiz.openButton')}
-              </button>
+              <button onClick={() => scrollTo('ventajas')} className="nav-button hero-secondary text-base font-semibold">{t('hero.modulesButton')}</button>
             </div>
-            <button
-              type="button"
-              onClick={() => scrollTo('ventajas')}
-              className="mt-4 text-sm font-semibold text-blue-800 hover:text-blue-950 underline-offset-4 hover:underline"
-            >
-              {t('hero.modulesButton')} →
-            </button>
+            <button type="button" onClick={() => setShowReadinessQuiz(true)} className="mt-5 text-sm text-blue-200 underline underline-offset-4">{t('readinessQuiz.openButton')}</button>
 
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
-              <div className="glass-card rounded-[28px] px-5 py-5">
-                <div className="text-3xl font-extrabold text-blue-800">{t('hero.stat1Value')}</div>
-                <div className="text-sm text-slate-600 mt-1">{t('hero.stat1Label')}</div>
-              </div>
-              <div className="glass-card rounded-[28px] px-5 py-5">
-                <div className="text-3xl font-extrabold text-blue-800">{t('hero.stat2Value')}</div>
-                <div className="text-sm text-slate-600 mt-1">{t('hero.stat2Label')}</div>
-              </div>
-              <div className="glass-card rounded-[28px] px-5 py-5">
-                <div className="text-3xl font-extrabold text-blue-800">{t('hero.stat3Value')}</div>
-                <div className="text-sm text-slate-600 mt-1">{t('hero.stat3Label')}</div>
-              </div>
-            </div>
           </div>
 
           <div className="relative">
@@ -90,7 +66,7 @@ const Hero = () => {
               <div className="rounded-[26px] bg-slate-950 px-4 py-3 text-white flex items-center justify-between mb-4">
                 <div>
                   <div className="text-xs uppercase tracking-[0.2em] text-blue-200">Eticpro Platform</div>
-                  <div className="text-lg font-semibold">Compliance control center</div>
+                  <div className="text-lg font-semibold">{isSpanish ? 'Conoce Eticpro en acción' : 'Eticpro in action'}</div>
                 </div>
                 <div className="flex gap-2">
                   <span className="h-3 w-3 rounded-full bg-red-400"></span>
@@ -140,6 +116,7 @@ const Hero = () => {
             </div>
           </div>
         </div>
+        {isSpanish && <div className="mt-6 text-sm text-blue-200"><a href="#calculadora" className="underline underline-offset-4">¿Cuánto cuesta tu gestión actual? Estímalo aquí →</a></div>}
         <ReadinessQuizModal isOpen={showReadinessQuiz} onClose={() => setShowReadinessQuiz(false)} />
       </div>
     </section>

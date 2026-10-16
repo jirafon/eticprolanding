@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import ContactForm from './ContactForm';
 
-const WHATSAPP = 'https://wa.me/56987375517';
+const WHATSAPP = 'https://wa.me/56977657352';
 
 const FinalCta = () => {
   const { t } = useTranslation();

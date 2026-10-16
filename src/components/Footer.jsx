@@ -115,7 +115,7 @@ const Footer = () => {
                 <img src={LinkedInLogo} alt="LinkedIn" className='w-5 h-5' />
               </a>
               <a 
-                href="https://wa.me/56987375517" 
+                href="https://wa.me/56977657352" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className='bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-300 transform hover:scale-110 border border-white/10'
@@ -186,12 +186,12 @@ const Footer = () => {
                 <FontAwesomeIcon icon={faPhone} className='text-blue-400 mr-3 w-4' />
                 <div className='space-y-1'>
                   <a 
-                    href="https://wa.me/5698484088" 
+                    href="https://wa.me/56977657352" 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className='text-slate-300 hover:text-white transition-colors duration-200 block'
                   >
-          +56 9 8737 5517
+          +56 9 7765 7352
           </a>
                 </div>
               </div>

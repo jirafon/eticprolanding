@@ -41,9 +41,9 @@ const htmlLangMap = {
 
 export const seoByLang = {
   es: {
-    title: 'Eticpro | Software de Compliance y Canal de Denuncias',
+    title: 'Software de Compliance en Chile y Canal de Denuncias | Eticpro',
     description:
-      'Plataforma de compliance para empresas en Chile. Gestiona el Modelo de Prevención de Delitos (Ley 20.393 y 21.595), canal de denuncias y conflictos de interés.',
+      'Gestiona denuncias, conflictos de interés y diligencia debida con Eticpro. Centraliza procesos y evidencia para tu programa de cumplimiento en Chile.',
     keywords:
       'software compliance Chile, canal de denuncias, modelo de prevención de delitos, ley 20.393, ley 21.595, gestión ética empresarial, conflictos de interés, cumplimiento normativo, Eticpro',
   },
@@ -162,14 +162,14 @@ export function buildStructuredData(language, pageUrl = SITE_URL) {
         url: SITE_URL,
         logo: `${SITE_URL}/eticprov23.png`,
         email: 'hello@eticpro.com',
-        telephone: '+56-9-8737-5517',
+        telephone: '+56-9-7765-7352',
         areaServed: ['CL', 'LATAM'],
         sameAs: ['https://cl.linkedin.com/company/eticpro'],
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'sales',
           email: 'hello@eticpro.com',
-          telephone: '+56-9-8737-5517',
+          telephone: '+56-9-7765-7352',
           availableLanguage: ['Spanish', 'English', 'Portuguese'],
         },
       },
@@ -190,26 +190,18 @@ export function buildStructuredData(language, pageUrl = SITE_URL) {
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         inLanguage: ['es', 'en', 'pt'],
-        offers: {
-          '@type': 'Offer',
-          url: canonicalUrl,
-          priceCurrency: 'CLP',
-          availability: 'https://schema.org/OnlineOnly',
-        },
         provider: { '@id': `${SITE_URL}/#organization` },
       },
       {
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl.replace(/\/$/, '')}/#faq`,
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: seo.title,
+        description: seo.description,
         inLanguage: seo.htmlLang,
-        mainEntity: seo.faq.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#app` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
       },
     ],
   };

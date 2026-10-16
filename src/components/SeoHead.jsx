@@ -45,7 +45,7 @@ const SeoHead = () => {
     document.documentElement.lang = seo.htmlLang;
 
     upsertMeta('name', 'description', seo.description);
-    upsertMeta('name', 'keywords', seo.keywords);
+
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);
     upsertMeta('property', 'og:locale', seo.locale);
@@ -60,10 +60,9 @@ const SeoHead = () => {
       upsertLink('alternate', href, { hreflang });
     });
 
-    const script = document.getElementById('structured-data');
-    if (script) {
-      script.textContent = JSON.stringify(buildStructuredData(seo.lang, pageUrl));
-    }
+    let script = document.getElementById('structured-data');
+    if (!script) { script = document.createElement('script'); script.id = 'structured-data'; script.type = 'application/ld+json'; document.head.appendChild(script); }
+    script.textContent = JSON.stringify(buildStructuredData(seo.lang, pageUrl));
   }, [lang, i18n.language, i18n.resolvedLanguage]);
 
   return null;
