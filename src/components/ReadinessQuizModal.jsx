@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 const QUESTIONS = [
@@ -65,16 +66,13 @@ const getScoreLabel = (t, pct) => {
   };
 };
 
-const ReadinessQuizModal = ({ isOpen, onClose }) => {
+const ReadinessQuizModal = ({ isOpen, onClose, onReopen }) => {
   const { t } = useTranslation();
   const [step, setStep] = useState(STEP_INFO);
   const [formData, setFormData] = useState({ nombre: '', cargo: '', empresa: '', correo: '', telefono: '' });
   const [answers, setAnswers] = useState({});
   const [score, setScore] = useState(null);
-  const [sending, setSending] = useState(false);
-  const [contactSent, setContactSent] = useState(false);
-
-  if (!isOpen) return null;
+  const [sendState, setSendState] = useState('');
 
   const handleFormChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
@@ -122,7 +120,9 @@ const ReadinessQuizModal = ({ isOpen, onClose }) => {
   };
 
   const handleContactMe = async () => {
-    setSending(true);
+    if (sendState === 'pending') return;
+    setSendState('pending');
+    onClose();
     const pct = ((score / TOTAL_POSSIBLE) * 100).toFixed(1);
     let emailBody = `<h2>${t('readinessQuiz.email.requestTitle')}</h2>`;
     emailBody += `<p><strong>${t('readinessQuiz.form.nameLabel')}:</strong> ${formData.nombre}</p>`;
@@ -139,7 +139,7 @@ const ReadinessQuizModal = ({ isOpen, onClose }) => {
     emailBody += `</ul>`;
 
     try {
-      await fetch('https://vault-server-u5xa.onrender.com/email/send', {
+      const response = await fetch('https://vault-server-u5xa.onrender.com/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -148,24 +148,50 @@ const ReadinessQuizModal = ({ isOpen, onClose }) => {
           subject: `${t('readinessQuiz.email.subject')} - ${formData.empresa} (${pct}%)`,
         }),
       });
+      if (!response.ok) throw new Error(`Email request failed: ${response.status}`);
+      setSendState('sent');
     } catch (err) {
       console.error('Error sending email:', err);
+      setSendState('error');
     }
-    setSending(false);
-    setContactSent(true);
   };
 
   const handleClose = () => {
+    if (sendState === 'pending') {
+      onClose();
+      return;
+    }
     setStep(STEP_INFO);
     setFormData({ nombre: '', cargo: '', empresa: '', correo: '', telefono: '' });
     setAnswers({});
     setScore(null);
-    setContactSent(false);
+    setSendState('');
     onClose();
   };
 
   const scoreLabel = score !== null ? getScoreLabel(t, (score / TOTAL_POSSIBLE) * 100) : null;
   const progress = step === STEP_INFO ? 0 : step === STEP_RESULTS ? 100 : Math.round(((step - STEP_QUIZ_START) / QUESTIONS.length) * 100);
+
+  const notice = sendState && !isOpen && createPortal(
+    <div className="fixed bottom-5 right-5 z-[100] w-[calc(100%-2.5rem)] max-w-md rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-xl">
+      <p role="status" aria-live="polite">
+        {t(`readinessQuiz.notice.${sendState}`)}
+      </p>
+      {sendState === 'error' && (
+        <button type="button" className="mt-3 mr-4 text-blue-700 underline" onClick={() => { setSendState(''); onReopen(); }}>
+          {t('readinessQuiz.notice.retry')}
+        </button>
+      )}
+      {sendState !== 'pending' && (
+        <button type="button" className="mt-3 text-blue-700 underline" onClick={() => setSendState('')}>
+          {t('readinessQuiz.notice.dismiss')}
+        </button>
+      )}
+    </div>,
+    document.body
+  );
+
+  if (!isOpen) return notice;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 p-4">
@@ -318,7 +344,7 @@ const ReadinessQuizModal = ({ isOpen, onClose }) => {
           {/* Results Step */}
           {step === STEP_RESULTS && scoreLabel && (
             <div className="text-center">
-              {contactSent ? (
+              {sendState === 'sent' ? (
                 <div className="py-4">
                   <div className="text-5xl mb-3">✅</div>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">{t('readinessQuiz.results.sentTitle')}</h3>
@@ -351,6 +377,7 @@ const ReadinessQuizModal = ({ isOpen, onClose }) => {
                     })}
                   </div>
                   <p className="text-gray-600 text-sm mb-5">{scoreLabel.desc}</p>
+                  {sendState === 'error' && <p role="alert" className="text-red-700 text-sm mb-4">{t('readinessQuiz.notice.error')}</p>}
 
                   {/* Score breakdown */}
                   <div className="bg-gray-50 rounded-xl p-3 mb-5 text-left space-y-1.5">
@@ -368,12 +395,12 @@ const ReadinessQuizModal = ({ isOpen, onClose }) => {
 
                   <button
                     onClick={handleContactMe}
-                    disabled={sending}
+                    disabled={sendState === 'pending'}
                     className={`w-full py-3 rounded-xl text-white font-bold text-base transition-colors duration-200 mb-3 ${
-                      sending ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-700 hover:bg-blue-800'
+                      sendState === 'pending' ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-700 hover:bg-blue-800'
                     }`}
                   >
-                    {sending ? t('readinessQuiz.actions.sending') : t('readinessQuiz.actions.contactMe')}
+                    {sendState === 'pending' ? t('readinessQuiz.actions.sending') : t('readinessQuiz.actions.contactMe')}
                   </button>
                   <button
                     onClick={handleClose}

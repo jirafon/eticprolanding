@@ -35,6 +35,13 @@
     "badge": "Autoevaluación de Compliance",
     "title": "¿Qué tan listo estoy?",
     "subtitle": "Descubre el nivel de madurez de tu Modelo de Prevención de Delitos",
+    "notice": {
+      "pending": "Enviando tu solicitud…",
+      "sent": "Tu solicitud fue enviada. Te contactaremos pronto.",
+      "error": "No pudimos enviar tu solicitud. Inténtalo nuevamente.",
+      "retry": "Reintentar",
+      "dismiss": "Cerrar aviso"
+    },
     "answers": {
       "yes": "Sí",
       "no": "No",

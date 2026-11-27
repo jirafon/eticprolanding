@@ -35,6 +35,13 @@
     "badge": "Autoavaliação de Compliance",
     "title": "Quão pronto estou?",
     "subtitle": "Descubra o nível de maturidade do seu Modelo de Prevenção de Delitos",
+    "notice": {
+      "pending": "Enviando sua solicitação…",
+      "sent": "Sua solicitação foi enviada. Entraremos em contato em breve.",
+      "error": "Não conseguimos enviar sua solicitação. Tente novamente.",
+      "retry": "Tentar novamente",
+      "dismiss": "Fechar aviso"
+    },
     "answers": {
       "yes": "Sim",
       "no": "Não",

@@ -35,6 +35,13 @@
     "badge": "Compliance Self-Assessment",
     "title": "How ready am I?",
     "subtitle": "Discover the maturity level of your Crime Prevention Model",
+    "notice": {
+      "pending": "Sending your request…",
+      "sent": "Your request was sent. We will contact you soon.",
+      "error": "We could not send your request. Please try again.",
+      "retry": "Try again",
+      "dismiss": "Dismiss notice"
+    },
     "answers": {
       "yes": "Yes",
       "no": "No",

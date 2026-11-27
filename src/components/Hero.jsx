@@ -117,7 +117,7 @@ const Hero = () => {
           </div>
         </div>
         {isSpanish && <div className="mt-6 text-sm text-blue-200"><a href="#calculadora" className="underline underline-offset-4">¿Cuánto cuesta tu gestión actual? Estímalo aquí →</a></div>}
-        <ReadinessQuizModal isOpen={showReadinessQuiz} onClose={() => setShowReadinessQuiz(false)} />
+        <ReadinessQuizModal isOpen={showReadinessQuiz} onClose={() => setShowReadinessQuiz(false)} onReopen={() => setShowReadinessQuiz(true)} />
       </div>
     </section>
   );
