@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faEnvelope, faPhone, faBuilding, faIndustry, faComments, faCheck, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faEnvelope, faPhone, faBuilding, faIndustry, faComments, faCheck, faSpinner, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
+import { track } from '../analytics';
 
 const REQUEST_TIMEOUT_MS = 30000;
 
@@ -27,13 +28,14 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
   });
   
   const [errors, setErrors] = useState({});
-  const [draftLink, setDraftLink] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [focusedField, setFocusedField] = useState('');
 
   const handleInputChange = (field) => (e) => {
     const value = e.target.value;
     setFormData(prev => ({ ...prev, [field]: value }));
-    setDraftLink('');
     
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));
@@ -77,31 +79,16 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!validateForm()) {
+    if (isSubmitting || !validateForm()) {
       return;
     }
-    
-    const { name, email, phone, company, industry, message } = formData;
-    const body = [
-      'Hola, quisiera contactar a Eticpro.',
-      '',
-      `Nombre: ${name}`,
-      `Email: ${email}`,
-      `Teléfono: ${phone}`,
-      `Empresa: ${company}`,
-      `Industria: ${industry || 'No especificada'}`,
-      '',
-      `Mensaje: ${message}`,
-    ].join('\n');
-    const link = `mailto:hello@unbiax.com?subject=${encodeURIComponent('Nueva Solicitud de Contacto - Eticpro')}&body=${encodeURIComponent(body)}`;
-    setDraftLink(link);
-    const mailLink = document.createElement('a');
-    mailLink.href = link;
-    mailLink.click();
+    setIsSubmitting(true);
+    setSubmitError(false);
 
+    const { name, email, phone, company, industry, message } = formData;
     const prospectData = {
       companyName: company,
       rut: '',
@@ -147,6 +134,21 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
       console.error('Error saving contact to CRM:', error);
     });
 
+    try {
+      const response = await fetchWithTimeout('https://unbiax-main-server.onrender.com/api/landing-contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (!response.ok) throw new Error(`Contact request failed: ${response.status}`);
+      setIsSubmitted(true);
+      track('demo_submit', { source: 'contact-form' });
+    } catch (error) {
+      console.error('Error sending contact request:', error);
+      setSubmitError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputFields = [
@@ -155,6 +157,7 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
       icon: faUser,
       placeholder: t('contact.name'),
       type: 'text',
+      maxLength: 120,
       required: true
     },
     {
@@ -162,6 +165,7 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
       icon: faEnvelope,
       placeholder: t('contact.email'),
       type: 'email',
+      maxLength: 254,
       required: true
     },
     {
@@ -169,23 +173,36 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
       icon: faPhone,
       placeholder: t('contact.phone'),
       type: 'tel',
+      maxLength: 50,
       required: true
     },
     {
       field: 'company',
       icon: faBuilding,
-  placeholder: t('contact.company'),
+      placeholder: t('contact.company'),
       type: 'text',
-  required: true
+      maxLength: 160,
+      required: true
     },
     {
       field: 'industry',
       icon: faIndustry,
       placeholder: t('contact.industry'),
       type: 'text',
+      maxLength: 160,
       required: false
     }
   ];
+
+  if (isSubmitted) {
+    return (
+      <div role="status" className="w-full rounded-3xl border border-green-100 bg-white p-8 text-center shadow-xl">
+        <FontAwesomeIcon icon={faCheck} className="mb-4 text-3xl text-green-600" />
+        <h2 className="mb-3 text-2xl font-bold text-gray-800">{t('contact.successTitle')}</h2>
+        <p className="text-gray-600">{t('contact.successMessage')}</p>
+      </div>
+    );
+  }
 
   return (
     <div className={`${isFullPage ? 'min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 flex items-center justify-center px-4 py-8' : 'w-full'}`}>
@@ -207,7 +224,7 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 md:space-y-8">
             {/* Input Fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              {inputFields.map(({ field, icon, placeholder, type, required }) => (
+              {inputFields.map(({ field, icon, placeholder, type, maxLength, required }) => (
                 <div key={field} className="relative group">
                   <div className={`absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none transition-all duration-300 ${
                     focusedField === field ? 'text-blue-600 scale-110' : 
@@ -217,8 +234,10 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
                   </div>
                   <input
                     type={type}
+                    maxLength={maxLength}
                     placeholder={placeholder}
                     value={formData[field]}
+                    disabled={isSubmitting}
                     onChange={handleInputChange(field)}
                     onFocus={handleFocus(field)}
                     onBlur={handleBlur}
@@ -262,10 +281,12 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
               <textarea
                 placeholder={t('contact.message')}
                 value={formData.message}
+                disabled={isSubmitting}
                 onChange={handleInputChange('message')}
                 onFocus={handleFocus('message')}
                 onBlur={handleBlur}
                 required
+                maxLength={5000}
                 rows={4}
                 className={`
                   w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4 border-2 rounded-xl sm:rounded-2xl text-gray-700 placeholder-gray-400 text-sm sm:text-base
@@ -293,17 +314,17 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
               )}
             </div>
 
-            <p className="text-sm text-gray-600">{t('contact.mailtoHint')}</p>
-            {draftLink && (
-              <p role="status" className="text-sm text-blue-800">
-                {t('contact.mailtoReady')}{' '}
-                <a href={draftLink} className="font-semibold underline">{t('contact.mailtoRetry')}</a>
+            {submitError && (
+              <p role="alert" className="text-sm text-red-700">
+                {t('contact.sendError')}{' '}
+                <a href="mailto:hello@unbiax.com" className="font-semibold underline">hello@unbiax.com</a>
               </p>
             )}
 
             {/* Submit Button */}
             <button
               type="submit"
+              disabled={isSubmitting}
               className={`
                 w-full py-3 sm:py-4 md:py-5 px-6 sm:px-8 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white font-semibold text-sm sm:text-base
                 rounded-xl sm:rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300
@@ -313,8 +334,8 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               <div className="flex items-center justify-center relative z-10">
-                <FontAwesomeIcon icon={faPaperPlane} className="mr-2 sm:mr-3 group-hover:translate-x-1 transition-transform duration-300" />
-                <span className="text-xs sm:text-sm">{t('contact.openMail')}</span>
+                <FontAwesomeIcon icon={isSubmitting ? faSpinner : faPaperPlane} className={`mr-2 sm:mr-3 ${isSubmitting ? 'animate-spin' : 'group-hover:translate-x-1 transition-transform duration-300'}`} />
+                <span className="text-xs sm:text-sm">{t(isSubmitting ? 'contact.sending' : 'contact.sendButton')}</span>
               </div>
             </button>
           </form>

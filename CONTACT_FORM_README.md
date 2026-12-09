@@ -15,7 +15,7 @@ El nuevo formulario de contacto incluye las siguientes características modernas
 
 ### 🔧 Funcionalidades
 - **Validación en tiempo real** con mensajes de error claros
-- **Preparación del correo** en la aplicación del visitante
+- **Envío automático** a través del servidor propio
 - **Industria opcional**; empresa y demás datos de contacto son obligatorios
 - **Conservación de los datos** para facilitar la recuperación
 
@@ -80,10 +80,10 @@ El formulario está diseñado para ser completamente funcional sin configuració
 - Campos con error tienen borde rojo
 - Campos válidos tienen borde verde
 
-### 3. **Correo preparado**
-- El botón abre la aplicación de correo con el mensaje preparado.
-- El visitante debe enviar el mensaje desde su aplicación. La página no puede confirmar la entrega.
-- Los datos permanecen en el formulario y se ofrece un enlace para volver a abrir el borrador.
+### 3. **Envío**
+- El formulario espera la respuesta del servidor durante un máximo de 30 segundos.
+- Si se confirma el envío al servidor SMTP, se muestra la confirmación. Esto no garantiza la entrega en la bandeja de entrada.
+- Si no se puede confirmar, se conservan los datos y se ofrece un correo de contacto. Un timeout no garantiza que el mensaje no se haya enviado.
 
 ## 🎨 Personalización
 
@@ -116,7 +116,7 @@ if (!formData.nuevoCampo.trim()) {
 
 ## 🔗 Integración con API
 
-El formulario abre un enlace `mailto:` dirigido a `hello@unbiax.com` con los datos ingresados. Requiere una aplicación de correo configurada y que el visitante envíe el mensaje; si no tiene una, puede copiar los datos a su correo web. Al preparar el correo también se intenta registrar el prospecto en `scraperut.onrender.com/crm/prospects`, independientemente de que el visitante termine de enviarlo. Los errores de CRM se registran en la consola y la solicitud tiene un límite de espera de 30 segundos.
+El formulario envía los datos a `unbiax-main-server.onrender.com/api/landing-contact`. El servidor entrega el correo a `hello@unbiax.com` mediante SMTP, configurado con `MAILSERVER`, `MAILPORT`, `MAILUSER` y `PASSWORD` en el entorno del servidor. La ruta debe desplegarse antes que esta versión de la landing. El registro del prospecto en `scraperut.onrender.com/crm/prospects` es independiente; sus errores se registran en la consola y no bloquean la confirmación del correo.
 
 ## 📱 Responsive Design
 
