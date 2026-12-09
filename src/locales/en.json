@@ -3,6 +3,7 @@
     "inicio": "Home",
     "funcionalidades": "Features",
     "nosotros": "About",
+    "equipo": "Partners",
     "contacto": "Contact",
     "demo": "Demo",
     "quiz": "Quiz",
@@ -231,6 +232,10 @@
     "message": "Tell us about your compliance project...",
     "sendButton": "Send Message",
     "sending": "Sending message...",
+    "openMail": "Open email",
+    "mailtoHint": "Your email app will open with the message prepared. You must send it from there.",
+    "mailtoReady": "Check your email app and send the message. If it did not open, try again or write to hello@unbiax.com with the details from the form.",
+    "mailtoRetry": "Open email again",
     "successTitle": "Message Sent!",
     "successMessage": "Thank you for contacting us! Your message has been sent successfully. A representative from our team will contact you within the next 24 hours.",
     "help": "Need immediate help?",
@@ -319,5 +324,14 @@
     "quote": "I want to highlight the Eticpro platform: it is very useful, well designed, intuitive, and easy to use. Every time I have needed help, the support team has responded quickly and effectively. I truly value the experience during the implementation and pilot phase we have been running.",
     "name": "Ximena Friz",
     "role": "Compliance Leader, Laboratorio Bagó"
+  },
+  "team": {
+    "eyebrow": "Specialist collaboration",
+    "title": "Our partners",
+    "description": "Meet the partners who bring specialist experience to compliance management.",
+    "camilaName": "Camila Alvear Vargas",
+    "camilaPhotoAlt": "Portrait of Camila Alvear Vargas",
+    "camilaRole": "Investigating lawyer, external compliance officer and DPO",
+    "camilaBio": "Lawyer specializing in economic criminal law, compliance, and occupational safety, with experience using the platform. She served as legal adviser to the National Prosecutor’s Office’s Specialized Economic Crimes Unit, deputy director of the Prosecutor’s Office’s Criminal Analysis and Investigative Focus System, and division head at the Undersecretariat for Crime Prevention. She is a PhD candidate in Law (University of Alcalá), holds a Master’s in Criminal Law (University of Chile), is certified in compliance (ASCOM), and teaches Economic Criminal Law and Compliance at Universidad San Sebastián."
   }
 }

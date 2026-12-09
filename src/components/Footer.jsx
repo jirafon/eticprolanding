@@ -152,6 +152,12 @@ const Footer = () => {
                 </a>
               </li>
               <li>
+                <a href="#equipo" className='text-slate-300 hover:text-white transition-colors duration-200 flex items-center'>
+                  <span className='w-2 h-2 bg-blue-400 rounded-full mr-3'></span>
+                  {t('navbar.equipo')}
+                </a>
+              </li>
+              <li>
                 <a href="#contacto" className='text-slate-300 hover:text-white transition-colors duration-200 flex items-center'>
                   <span className='w-2 h-2 bg-blue-400 rounded-full mr-3'></span>
                   {t('navbar.contacto')}

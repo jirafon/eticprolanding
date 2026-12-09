@@ -8,6 +8,7 @@ import Navbar from './components/Navbar';
 import Features from './components/Features';
 import BusinessQuestions from './components/BusinessQuestions';
 import Testimonial from './components/Testimonial';
+import Team from './components/Team';
 import Clients from './components/Clients';
 import Hero from './components/Hero';
 import FinalCta from './components/FinalCta';
@@ -35,6 +36,7 @@ function App() {
         <BusinessQuestions />
         <Features />
         <Testimonial />
+        <Team />
         <BusinessContext />
         <Faq />
         <FinalCta />

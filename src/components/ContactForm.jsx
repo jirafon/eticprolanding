@@ -1,8 +1,19 @@
 import React, { useState } from "react";
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faEnvelope, faPhone, faBuilding, faIndustry, faComments, faCheck, faSpinner, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
-import { track } from '../analytics';
+import { faUser, faEnvelope, faPhone, faBuilding, faIndustry, faComments, faCheck, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
+
+const REQUEST_TIMEOUT_MS = 30000;
+
+const fetchWithTimeout = async (url, options) => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
+};
 
 const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
   const { t } = useTranslation();
@@ -15,14 +26,14 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
     message: ''
   });
   
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
+  const [draftLink, setDraftLink] = useState('');
   const [focusedField, setFocusedField] = useState('');
 
   const handleInputChange = (field) => (e) => {
     const value = e.target.value;
     setFormData(prev => ({ ...prev, [field]: value }));
+    setDraftLink('');
     
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));
@@ -66,97 +77,76 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     
     if (!validateForm()) {
       return;
     }
     
-    setIsSubmitting(true);
-    
     const { name, email, phone, company, industry, message } = formData;
-    let emailTemplate = `Hola, llegó una nueva solicitud de contacto desde el formulario de Eticpro:\n\n`;
-    emailTemplate += `<p><strong>Nombre:</strong> ${name}</p>`;
-    emailTemplate += `<p><strong>Email:</strong> ${email}</p>`;
-    emailTemplate += `<p><strong>Teléfono:</strong> ${phone}</p>`;
-    emailTemplate += `<p><strong>Empresa:</strong> ${company || 'No especificada'}</p>`;
-    emailTemplate += `<p><strong>Industria:</strong> ${industry || 'No especificada'}</p>`;
-    emailTemplate += `<p><strong>Mensaje:</strong> ${message}</p>`;
+    const body = [
+      'Hola, quisiera contactar a Eticpro.',
+      '',
+      `Nombre: ${name}`,
+      `Email: ${email}`,
+      `Teléfono: ${phone}`,
+      `Empresa: ${company}`,
+      `Industria: ${industry || 'No especificada'}`,
+      '',
+      `Mensaje: ${message}`,
+    ].join('\n');
+    const link = `mailto:hello@unbiax.com?subject=${encodeURIComponent('Nueva Solicitud de Contacto - Eticpro')}&body=${encodeURIComponent(body)}`;
+    setDraftLink(link);
+    const mailLink = document.createElement('a');
+    mailLink.href = link;
+    mailLink.click();
 
-    try {
-      const response = await fetch('https://vault-server-u5xa.onrender.com/email/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          emails: ['ncastillo@unbiax.com'],
-          emailTemplate,
-          subject: 'Nueva Solicitud de Contacto - Eticpro',
-        }),
-      });
+    const prospectData = {
+      companyName: company,
+      rut: '',
+      industry: industry || 'other',
+      size: 'medium',
+      website: '',
+      address: '',
+      contacts: [
+        {
+          name: name,
+          role: 'Contact',
+          email: email,
+          phone: phone,
+          isPrimary: true
+        }
+      ],
+      stage: 'lead',
+      source: 'Eticpro website',
+      estimatedValue: null,
+      probability: 10,
+      expectedCloseDate: null,
+      interestedProducts: 'Eticpro',
+      score: 25,
+      priority: 'medium',
+      nextFollowUp: null,
+      status: 'active',
+      notes: message || '',
+      tags: [],
+      assignedTo: '',
+      createdBy: 'landing@eticpro.com'
+    };
 
-      // Guardar en MongoDB
-      const prospectData = {
-        companyName: company,
-        rut: '',
-        industry: industry || 'other',
-        size: 'medium',
-        website: '',
-        address: '',
-        contacts: [
-          {
-            name: name,
-            role: 'Contact',
-            email: email,
-            phone: phone,
-            isPrimary: true
-          }
-        ],
-        stage: 'lead',
-        source: 'Eticpro website',
-        estimatedValue: null,
-        probability: 10,
-        expectedCloseDate: null,
-        interestedProducts: 'Eticpro',
-        score: 25,
-        priority: 'medium',
-        nextFollowUp: null,
-        status: 'active',
-        notes: message || '',
-        tags: [],
-        assignedTo: '',
-        createdBy: 'landing@eticpro.com'
-      };
+    fetchWithTimeout('https://scraperut.onrender.com/crm/prospects', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${process.env.REACT_APP_SCRAPER_TOKEN}`
+      },
+      body: JSON.stringify(prospectData),
+    }).then((response) => {
+      if (!response.ok) throw new Error(`CRM request failed: ${response.status}`);
+    }).catch((error) => {
+      console.error('Error saving contact to CRM:', error);
+    });
 
-      await fetch('https://scraperut.onrender.com/crm/prospects', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.REACT_APP_SCRAPER_TOKEN}`
-        },
-        body: JSON.stringify(prospectData),
-      });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-        track('demo_submit', { source: 'contact-form' });
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          industry: '',
-          message: ''
-        });
-      } else {
-        alert('Error al enviar el mensaje. Por favor, inténtalo de nuevo.');
-      }
-    } catch (error) {
-      console.error('Error sending email:', error);
-      alert('Error al enviar el mensaje. Por favor, inténtalo de nuevo.');
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   const inputFields = [
@@ -196,30 +186,6 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
       required: false
     }
   ];
-
-  if (isSubmitted) {
-    return (
-      <div className={`${isFullPage ? 'min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 flex items-center justify-center px-4' : 'w-full'}`}>
-        <div className="w-full max-w-md mx-auto bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-6 sm:p-8 text-center border border-white/20">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg">
-            <FontAwesomeIcon icon={faCheck} className="text-2xl sm:text-3xl text-white" />
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-3 sm:mb-4 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
-            {t('contact.successTitle')}
-          </h2>
-          <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-            {t('contact.successMessage')}
-          </p>
-          <div className="bg-gradient-to-r from-blue-50 to-green-50 rounded-2xl p-4 sm:p-6 border border-blue-100/50">
-            <p className="text-xs sm:text-sm text-blue-700 font-medium">
-              <strong>{t('contact.help')}</strong><br />
-              {t('contact.helpEmail')}
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className={`${isFullPage ? 'min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 flex items-center justify-center px-4 py-8' : 'w-full'}`}>
@@ -327,10 +293,17 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
               )}
             </div>
 
+            <p className="text-sm text-gray-600">{t('contact.mailtoHint')}</p>
+            {draftLink && (
+              <p role="status" className="text-sm text-blue-800">
+                {t('contact.mailtoReady')}{' '}
+                <a href={draftLink} className="font-semibold underline">{t('contact.mailtoRetry')}</a>
+              </p>
+            )}
+
             {/* Submit Button */}
             <button
               type="submit"
-              disabled={isSubmitting}
               className={`
                 w-full py-3 sm:py-4 md:py-5 px-6 sm:px-8 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white font-semibold text-sm sm:text-base
                 rounded-xl sm:rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300
@@ -339,17 +312,10 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
               `}
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-              {isSubmitting ? (
-                <div className="flex items-center justify-center relative z-10">
-                  <FontAwesomeIcon icon={faSpinner} className="animate-spin mr-2 sm:mr-3" />
-                  <span className="text-xs sm:text-sm">{t('contact.sending')}</span>
-                </div>
-              ) : (
-                <div className="flex items-center justify-center relative z-10">
-                  <FontAwesomeIcon icon={faPaperPlane} className="mr-2 sm:mr-3 group-hover:translate-x-1 transition-transform duration-300" />
-                  <span className="text-xs sm:text-sm">{t('contact.sendButton')}</span>
-                </div>
-              )}
+              <div className="flex items-center justify-center relative z-10">
+                <FontAwesomeIcon icon={faPaperPlane} className="mr-2 sm:mr-3 group-hover:translate-x-1 transition-transform duration-300" />
+                <span className="text-xs sm:text-sm">{t('contact.openMail')}</span>
+              </div>
             </button>
           </form>
 

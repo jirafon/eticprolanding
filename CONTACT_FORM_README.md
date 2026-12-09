@@ -13,10 +13,9 @@ El nuevo formulario de contacto incluye las siguientes características modernas
 
 ### 🔧 Funcionalidades
 - **Validación en tiempo real** con mensajes de error claros
-- **Estados de carga** con spinner animado
-- **Confirmación de envío** con mensaje de éxito
-- **Campos opcionales** para empresa e industria
-- **Auto-reset** del formulario después del envío
+- **Preparación del correo** en la aplicación del visitante
+- **Industria opcional**; empresa y demás datos de contacto son obligatorios
+- **Conservación de los datos** para facilitar la recuperación
 
 ### 🎨 Elementos Visuales
 - **Gradientes modernos** en botones y fondos
@@ -55,7 +54,7 @@ El formulario está diseñado para ser completamente funcional sin configuració
 - **Colores**: Modifica las clases de Tailwind CSS
 - **Campos**: Edita el array `inputFields` en el componente
 - **Validación**: Modifica la función `validateForm`
-- **Envío**: Reemplaza la simulación con tu API real
+- **Envío**: Configura los servicios de correo y CRM utilizados por el formulario
 
 ## 📋 Campos del Formulario
 
@@ -64,7 +63,7 @@ El formulario está diseñado para ser completamente funcional sin configuració
 | Nombre | Text | ✅ | Nombre completo del usuario |
 | Email | Email | ✅ | Dirección de correo electrónico |
 | Teléfono | Tel | ✅ | Número de teléfono |
-| Empresa | Text | ❌ | Nombre de la empresa (opcional) |
+| Empresa | Text | ✅ | Nombre de la empresa |
 | Industria | Text | ❌ | Tipo de industria (opcional) |
 | Mensaje | Textarea | ✅ | Descripción del proyecto |
 
@@ -79,14 +78,10 @@ El formulario está diseñado para ser completamente funcional sin configuració
 - Campos con error tienen borde rojo
 - Campos válidos tienen borde verde
 
-### 3. **Estado de Envío**
-- Botón muestra spinner y "Enviando mensaje..."
-- Formulario deshabilitado durante el envío
-
-### 4. **Estado de Éxito**
-- Mensaje de confirmación con icono de check
-- Información de contacto adicional
-- Auto-reset después de 3 segundos
+### 3. **Correo preparado**
+- El botón abre la aplicación de correo con el mensaje preparado.
+- El visitante debe enviar el mensaje desde su aplicación. La página no puede confirmar la entrega.
+- Los datos permanecen en el formulario y se ofrece un enlace para volver a abrir el borrador.
 
 ## 🎨 Personalización
 
@@ -119,39 +114,7 @@ if (!formData.nuevoCampo.trim()) {
 
 ## 🔗 Integración con API
 
-Para conectar con una API real, reemplaza la simulación en `handleSubmit`:
-
-```jsx
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  
-  if (!validateForm()) {
-    return;
-  }
-  
-  setIsSubmitting(true);
-  
-  try {
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(formData),
-    });
-    
-    if (response.ok) {
-      setIsSubmitted(true);
-    } else {
-      // Manejar error
-    }
-  } catch (error) {
-    // Manejar error
-  } finally {
-    setIsSubmitting(false);
-  }
-};
-```
+El formulario abre un enlace `mailto:` dirigido a `hello@unbiax.com` con los datos ingresados. Requiere una aplicación de correo configurada y que el visitante envíe el mensaje; si no tiene una, puede copiar los datos a su correo web. Al preparar el correo también se intenta registrar el prospecto en `scraperut.onrender.com/crm/prospects`, independientemente de que el visitante termine de enviarlo. Los errores de CRM se registran en la consola y la solicitud tiene un límite de espera de 30 segundos.
 
 ## 📱 Responsive Design
 
@@ -170,11 +133,8 @@ El formulario está optimizado para:
 
 ## 🎯 Próximos Pasos
 
-1. **Integrar con API real** para envío de emails
-2. **Agregar reCAPTCHA** para seguridad
-3. **Implementar tracking** de conversiones
-4. **Agregar notificaciones** push
-5. **Integrar con CRM** (Salesforce, HubSpot, etc.)
+1. **Agregar reCAPTCHA** para seguridad
+2. **Agregar notificaciones** push
 
 ---
 

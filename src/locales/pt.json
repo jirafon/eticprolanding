@@ -3,6 +3,7 @@
     "inicio": "Início",
     "funcionalidades": "Funcionalidades",
     "nosotros": "Sobre",
+    "equipo": "Alianças",
     "contacto": "Contato",
     "demo": "Demo",
     "quiz": "Quiz",
@@ -231,6 +232,10 @@
     "message": "Conte-nos sobre seu projeto de compliance...",
     "sendButton": "Enviar Mensagem",
     "sending": "Enviando mensagem...",
+    "openMail": "Abrir e-mail",
+    "mailtoHint": "Seu aplicativo de e-mail será aberto com a mensagem preparada. Você precisa enviá-la por lá.",
+    "mailtoReady": "Confira seu aplicativo de e-mail e envie a mensagem. Se ele não abriu, tente novamente ou escreva para hello@unbiax.com com os dados do formulário.",
+    "mailtoRetry": "Abrir e-mail novamente",
     "successTitle": "Mensagem Enviada!",
     "successMessage": "Obrigado por entrar em contato! Sua mensagem foi enviada com sucesso. Um representante de nossa equipe entrará em contato nas próximas 24 horas.",
     "help": "Precisa de ajuda imediata?",
@@ -319,5 +324,14 @@
     "quote": "Gostaria de destacar a plataforma Eticpro: é muito útil, bem projetada, intuitiva e fácil de usar. Sempre que precisei de ajuda, a equipe de suporte respondeu de forma rápida e eficaz. Realmente valorizo a experiência durante o período de implementação e fase piloto que estamos conduzindo.",
     "name": "Ximena Friz",
     "role": "Líder de Compliance, Laboratório Bagó"
+  },
+  "team": {
+    "eyebrow": "Colaboração especializada",
+    "title": "Nossas alianças",
+    "description": "Conheça quem traz experiência especializada para a gestão de compliance.",
+    "camilaName": "Camila Alvear Vargas",
+    "camilaPhotoAlt": "Retrato de Camila Alvear Vargas",
+    "camilaRole": "Advogada investigadora, oficial de compliance externa e DPO",
+    "camilaBio": "Advogada especialista em direito penal econômico, compliance e segurança do trabalho, com experiência no uso da plataforma. Foi advogada assessora da Unidade Especializada em Crimes Econômicos da Fiscalía Nacional, subdiretora do Sistema de Análise Criminal e Focos Investigativos da Fiscalía e chefe de divisão na Subsecretaria de Prevenção do Delito. É candidata a doutora em Direito (Universidade de Alcalá), mestre em Direito Penal (Universidade do Chile), certificada em compliance (ASCOM) e professora de Direito Penal Econômico e Compliance na Universidade San Sebastián."
   }
 }

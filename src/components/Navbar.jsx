@@ -91,6 +91,16 @@ const Navbar = () => {
             </a>
           </li>
           <li role="none">
+            <a
+              href="#equipo"
+              onClick={(e) => handleSmoothScroll(e, 'equipo')}
+              className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors duration-200"
+              role="menuitem"
+            >
+              {t('navbar.equipo')}
+            </a>
+          </li>
+          <li role="none">
             <select 
               value={currentLang} 
               onChange={handleLanguageChange}
@@ -171,6 +181,16 @@ const Navbar = () => {
               role="menuitem"
             >
               FAQ
+            </a>
+          </li>
+          <li role="none">
+            <a
+              href="#equipo"
+              onClick={(e) => handleSmoothScroll(e, 'equipo')}
+              className="block rounded-2xl px-4 py-3 text-base font-semibold text-slate-800 transition-colors duration-200 hover:bg-white/70"
+              role="menuitem"
+            >
+              {t('navbar.equipo')}
             </a>
           </li>
           <li role="none">
