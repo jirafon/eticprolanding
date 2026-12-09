@@ -1,6 +1,5 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import ContactForm from './ContactForm';
 
 const WHATSAPP = 'https://wa.me/56977657352';
 
@@ -34,8 +33,15 @@ const FinalCta = () => {
           </a>
         </div>
 
-        <div className="rounded-[32px] border border-slate-100 bg-white/80 shadow-[0_24px_80px_rgba(15,32,74,0.1)] p-2 sm:p-4">
-          <ContactForm hideHeader />
+        <div className="rounded-[32px] border border-slate-100 bg-white/80 p-8 shadow-[0_24px_80px_rgba(15,32,74,0.1)] sm:p-10">
+          <h3 className="mb-3 text-2xl font-bold text-slate-900">{t('finalCta.emailTitle')}</h3>
+          <p className="mb-6 text-base leading-relaxed text-slate-600">{t('finalCta.emailDescription')}</p>
+          <a
+            href="mailto:hello@unbiax.com"
+            className="inline-block break-all text-xl font-bold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-blue-900"
+          >
+            hello@unbiax.com
+          </a>
         </div>
       </div>
     </section>

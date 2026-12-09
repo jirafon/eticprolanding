@@ -1,5 +1,7 @@
 # Formulario de Contacto Moderno - Eticpro
 
+> El formulario no se muestra actualmente en la página principal; la sección de contacto presenta un enlace de correo y WhatsApp.
+
 ## 🎯 Características
 
 El nuevo formulario de contacto incluye las siguientes características modernas y elegantes:

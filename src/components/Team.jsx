@@ -36,6 +36,16 @@ export default function Team() {
             <p className="mt-2 text-sm font-semibold leading-relaxed text-blue-700">
               {t('team.camilaRole')}
             </p>
+            <h4 className="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              {t('team.expertiseTitle')}
+            </h4>
+            <ul className="mt-3 flex flex-wrap justify-center gap-2">
+              {t('team.camilaExpertise', { returnObjects: true }).map((expertise) => (
+                <li key={expertise} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                  {expertise}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="border-t border-slate-100 pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
             <p className="text-base leading-7 text-slate-700">{t('team.camilaBio')}</p>

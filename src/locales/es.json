@@ -3,7 +3,7 @@
     "inicio": "Inicio",
     "funcionalidades": "Funcionalidades",
     "nosotros": "Nosotros",
-    "equipo": "Alianzas",
+    "equipo": "Servicios",
     "contacto": "Ver una demo",
     "demo": "Ver una demo",
     "quiz": "Quiz",
@@ -29,6 +29,8 @@
     "title": "Veamos cómo respondería Eticpro a tu caso.",
     "subtitle": "En 30 minutos revisemos tu proceso prioritario y recorramos la plataforma con ese objetivo.",
     "whatsapp": "Escribir por WhatsApp",
+    "emailTitle": "Contáctanos por correo",
+    "emailDescription": "Escríbenos para conocer Eticpro o solicitar una demo.",
     "pymeNote": "Cuéntanos qué necesitas gestionar y qué evidencia necesitas reunir."
   },
   "readinessQuiz": {
@@ -236,6 +238,7 @@
     "mailtoHint": "Se abrirá tu aplicación de correo con el mensaje preparado. Debes enviarlo desde allí.",
     "mailtoReady": "Revisa tu aplicación de correo y envía el mensaje. Si no se abrió, puedes volver a intentarlo o escribir a hello@unbiax.com copiando los datos del formulario.",
     "mailtoRetry": "Abrir correo nuevamente",
+    "sendError": "No pudimos confirmar el envío. El mensaje podría haberse enviado; para evitar duplicados, contáctanos directamente en",
     "successTitle": "¡Mensaje Enviado!",
     "successMessage": "¡Gracias por contactarnos! Tu mensaje ha sido enviado exitosamente. Un representante de nuestro equipo se pondrá en contacto contigo en las próximas 24 horas.",
     "help": "¿Necesitas ayuda inmediata?",
@@ -326,12 +329,20 @@
     "role": "Líder de Compliance, Laboratorio Bagó"
   },
   "team": {
-    "eyebrow": "Colaboración especializada",
-    "title": "Nuestras alianzas",
-    "description": "Conoce a quienes aportan experiencia especializada a la gestión de compliance.",
+    "eyebrow": "Experiencia especializada",
+    "title": "Nuestros servicios",
+    "description": "Servicios especializados en cumplimiento e investigación de denuncias.",
     "camilaName": "Camila Alvear Vargas",
     "camilaPhotoAlt": "Retrato de Camila Alvear Vargas",
-    "camilaRole": "Abogada investigadora, oficial de cumplimiento externa y DPO",
+    "camilaRole": "Oficial de cumplimiento externa e investigadora de canal de denuncias",
+    "expertiseTitle": "Áreas de experiencia",
+    "camilaExpertise": [
+      "Derecho penal económico",
+      "Compliance y cumplimiento",
+      "Investigaciones y análisis criminal",
+      "Seguridad laboral",
+      "Protección de datos · DPO"
+    ],
     "camilaBio": "Abogada, especialista en derecho penal económico, compliance y seguridad laboral, con experiencia en el uso de la plataforma. Fue abogada asesora de la Unidad Especializada en Delitos Económicos de la Fiscalía Nacional, subdirectora del Sistema de Análisis Criminal y Focos Investigativos de la Fiscalía y jefa de división en la Subsecretaría de Prevención del Delito. Candidata a doctora en Derecho (Universidad de Alcalá), magíster en Derecho Penal (Universidad de Chile), certificada en compliance (ASCOM) y docente de Derecho Penal Económico y Compliance en la Universidad San Sebastián."
   }
 }
