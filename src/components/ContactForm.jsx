@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { track } from '../analytics';
 
-const endpoint = 'https://formsubmit.co/ajax/hello@eticpro.com';
+const endpoint = 'https://unbiax-main-server.onrender.com/api/landing-contact';
 const empty = { name: '', email: '', phone: '', company: '', industry: '', message: '', website: '' };
 const fields = [
   ['name', 'text', 'name', 120, true],
@@ -43,22 +43,17 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: payload.name, email: payload.email, _replyto: payload.email,
-          _subject: 'Eticpro · Nueva consulta comercial', _template: 'table',
-          _captcha: 'false', _honey: payload.website,
-          Nombre: payload.name, Correo: payload.email, Teléfono: payload.phone,
-          Empresa: payload.company, Industria: payload.industry || '—',
-          Mensaje: payload.message, Origen: 'Eticpro.com', Idioma: i18n?.language || 'es',
+          name: payload.name,
+          email: payload.email,
+          phone: payload.phone,
+          company: payload.company,
+          industry: payload.industry || '',
+          message: payload.message,
         }),
         signal: controller.signal,
       });
       const result = await response.json();
-      // A first submission may trigger mailbox activation instead of delivery.
-      if (/activat|confirmation email|confirm your (?:email|form)/i.test(String(result?.message || ''))) {
-        setStatus('activation');
-        return;
-      }
-      if (!response.ok || String(result?.success) !== 'true') throw new Error('Unconfirmed contact request');
+      if (!response.ok || !result.ok) throw new Error('Failed to send contact request');
       setStatus('success');
       setFormData(empty);
       track('demo_submit', { source: 'contact-form' });
@@ -113,12 +108,6 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
             </div>
             <p className="text-xs text-slate-500">{t('contact.privacyNote')}</p>
             {status === 'invalid' && <p role="alert" className="text-sm text-red-700">{t('contact.invalid')}</p>}
-            {status === 'activation' && (
-              <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
-                {t('contact.activationRequired')}{' '}
-                <a href="mailto:hello@eticpro.com" className="font-semibold underline">hello@eticpro.com</a>.
-              </p>
-            )}
             {status === 'error' && (
               <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800">
                 {t('contact.sendError')}{' '}
