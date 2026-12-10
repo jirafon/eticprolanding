@@ -31,7 +31,7 @@ test.each([true, 'true'])('submits contact form to Eticpro server, success=%p', 
   expect(await screen.findByText('contact.successTitle')).toBeTruthy();
   expect(global.fetch).toHaveBeenCalledTimes(1);
   const [url, options] = global.fetch.mock.calls[0];
-  expect(url).toBe('http://localhost:3000/api/landing-contact');
+  expect(url).toBe('https://smartrisk-server.onrender.com/api/landing-contact');
   expect(options.method).toBe('POST');
   expect(options.headers.Accept).toBe('application/json');
   expect(JSON.parse(options.body)).toEqual({
