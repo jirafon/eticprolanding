@@ -238,7 +238,7 @@
     "sending": "Enviando mensaje...",
     "openMail": "Abrir correo",
     "mailtoHint": "Se abrirá tu aplicación de correo con el mensaje preparado. Debes enviarlo desde allí.",
-    "mailtoReady": "Revisa tu aplicación de correo y envía el mensaje. Si no se abrió, puedes volver a intentarlo o escribir a hello@unbiax.com copiando los datos del formulario.",
+    "mailtoReady": "Revisa tu aplicación de correo y envía el mensaje. Si no se abrió, puedes volver a intentarlo o escribir a hello@eticpro.com copiando los datos del formulario.",
     "mailtoRetry": "Abrir correo nuevamente",
     "sendError": "No pudimos confirmar el envío. El mensaje podría haberse enviado; para evitar duplicados, contáctanos directamente en",
     "successTitle": "¡Solicitud enviada!",

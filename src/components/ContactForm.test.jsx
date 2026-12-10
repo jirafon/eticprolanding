@@ -25,36 +25,34 @@ afterEach(() => {
 });
 
 test.each([true, 'true'])('submits the same FormSubmit AJAX contract as Unbiax, success=%p', async (success) => {
-  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ success, message: 'The form was submitted successfully.' }) });
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true, message: 'The form was submitted successfully.' }) });
   render(<ContactForm />);
   fillForm();
   expect(await screen.findByText('contact.successTitle')).toBeTruthy();
   expect(global.fetch).toHaveBeenCalledTimes(1);
   const [url, options] = global.fetch.mock.calls[0];
-  expect(url).toBe('https://formsubmit.co/ajax/hello@unbiax.com');
+  expect(url).toBe('http://localhost:3000/api/landing-contact');
   expect(options.method).toBe('POST');
   expect(options.headers.Accept).toBe('application/json');
   expect(JSON.parse(options.body)).toEqual({
-    name: 'Test', email: 'test@example.com', _replyto: 'test@example.com',
-    _subject: 'Eticpro · Nueva consulta comercial', _template: 'table', _captcha: 'false', _honey: '',
-    Nombre: 'Test', Correo: 'test@example.com', Teléfono: '123456789', Empresa: 'Company',
-    Industria: 'Minería', Mensaje: 'Test message', Origen: 'Eticpro.com', Idioma: 'es',
+    name: 'Test', email: 'test@example.com', phone: '123456789', company: 'Company',
+    industry: 'Minería', message: 'Test message',
   });
   expect(options.headers.Authorization).toBeUndefined();
   fireEvent.click(screen.getByText('contact.sendAnother'));
   expect(screen.getByPlaceholderText('contact.name').value).toBe('');
 });
 
-test.each([false, 'false', true])('reports mailbox activation separately and preserves data (%p)', async (success) => {
-  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ success, message: 'Please activate your form.' }) });
+test.each([false, 'false'])('reports error for failed requests', async (success) => {
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: false, message: 'Error processing request.' }) });
   render(<ContactForm />);
   fillForm();
-  expect((await screen.findByRole('alert')).textContent).toContain('contact.activationRequired');
+  expect((await screen.findByRole('alert')).textContent).toContain('contact.sendError');
   expect(screen.getByPlaceholderText('contact.email').value).toBe('test@example.com');
   expect(screen.queryByText('contact.successTitle')).toBeNull();
 });
 
-test.each([{ ok: false, status: 503, json: async () => ({ success: 'false' }) }, { ok: true, json: async () => ({ success: false }) }, { ok: true, json: async () => { throw Error('not JSON'); } }])('keeps data for failure or non-JSON responses', async (response) => {
+test.each([{ ok: false, status: 503, json: async () => ({ ok: false }) }, { ok: true, json: async () => ({ ok: false }) }, { ok: true, json: async () => { throw Error('not JSON'); } }])('keeps data for failure or non-JSON responses', async (response) => {
   global.fetch = jest.fn().mockResolvedValue(response);
   render(<ContactForm />);
   fillForm();

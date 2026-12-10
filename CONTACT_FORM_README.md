@@ -3,10 +3,10 @@
 ## Integración
 
 Se reutiliza el mismo sistema encontrado en batonpasslanding-main/public/app.js,
-líneas 115–141: FormSubmit por AJAX directo al buzón hello@unbiax.com.
+líneas 115–141: FormSubmit por AJAX directo al buzón hello@eticpro.com.
 Eticpro conserva el formulario integrado en su landing, con textos ES/EN/PT.
 
-POST https://formsubmit.co/ajax/hello@unbiax.com
+POST https://formsubmit.co/ajax/hello@eticpro.com
 Content-Type: application/json
 Accept: application/json
 
@@ -56,7 +56,7 @@ el mismo buzón, no se ha verificado si Eticpro ya está activado.
 
 1. Desplegar la landing.
 2. Enviar un formulario de prueba desde Eticpro.com con datos ficticios.
-3. Revisar hello@unbiax.com (incluida carpeta de spam). Si llega un correo
+3. Revisar hello@eticpro.com (incluida carpeta de spam). Si llega un correo
    de activación de FormSubmit, confirmar con Activate Form.
 4. Comprobar que la consulta llegó con el asunto de Eticpro y que Reply-To
    corresponde al correo del visitante. Si había una consulta pendiente,

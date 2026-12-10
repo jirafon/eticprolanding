@@ -88,10 +88,10 @@ const Footer = () => {
             <p className='text-slate-300 leading-relaxed'>{t('footer.highlightDescription')}</p>
           </div>
           <a
-            href="mailto:hello@unbiax.com"
+            href="mailto:hello@eticpro.com"
             className='inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-[0_16px_40px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:bg-blue-50'
           >
-            hello@unbiax.com
+            hello@eticpro.com
           </a>
         </div>
         {/* Main Footer Content */}
@@ -182,10 +182,10 @@ const Footer = () => {
               <div className='flex items-center'>
                 <FontAwesomeIcon icon={faEnvelope} className='text-blue-400 mr-3 w-4' />
                 <a
-                  href="mailto:hello@unbiax.com"
+                  href="mailto:hello@eticpro.com"
                   className='text-slate-300 hover:text-white transition-colors duration-200'
                 >
-                  hello@unbiax.com
+                  hello@eticpro.com
                 </a>
               </div>
               <div className='flex items-center'>

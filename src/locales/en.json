@@ -238,7 +238,7 @@
     "sending": "Sending message...",
     "openMail": "Open email",
     "mailtoHint": "Your email app will open with the message prepared. You must send it from there.",
-    "mailtoReady": "Check your email app and send the message. If it did not open, try again or write to hello@unbiax.com with the details from the form.",
+    "mailtoReady": "Check your email app and send the message. If it did not open, try again or write to hello@eticpro.com with the details from the form.",
     "mailtoRetry": "Open email again",
     "sendError": "We could not confirm delivery. Your message may have been sent; to avoid duplicates, contact us directly at",
     "successTitle": "Inquiry sent!",

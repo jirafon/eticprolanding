@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { track } from '../analytics';
 
-const endpoint = 'https://unbiax-main-server.onrender.com/api/landing-contact';
+const endpoint = `${process.env.REACT_APP_ETICPRO_API_URL || 'http://localhost:3000'}/api/landing-contact`;
 const empty = { name: '', email: '', phone: '', company: '', industry: '', message: '', website: '' };
 const fields = [
   ['name', 'text', 'name', 120, true],

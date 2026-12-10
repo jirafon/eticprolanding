@@ -41,10 +41,10 @@ const FinalCta = () => {
           <div className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
             {t('finalCta.emailTitle')}: {' '}
           <a
-            href="mailto:hello@unbiax.com"
+            href="mailto:hello@eticpro.com"
             className="inline-block break-all font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-blue-900"
           >
-            hello@unbiax.com
+            hello@eticpro.com
           </a>
           </div>
         </div>
