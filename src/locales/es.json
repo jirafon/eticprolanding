@@ -31,7 +31,9 @@
     "whatsapp": "Escribir por WhatsApp",
     "emailTitle": "Contáctanos por correo",
     "emailDescription": "Escríbenos para conocer Eticpro o solicitar una demo.",
-    "pymeNote": "Cuéntanos qué necesitas gestionar y qué evidencia necesitas reunir."
+    "pymeNote": "Cuéntanos qué necesitas gestionar y qué evidencia necesitas reunir.",
+    "formTitle": "Envíanos tu consulta",
+    "formDescription": "Completa tus datos y cuéntanos cómo podemos ayudarte."
   },
   "readinessQuiz": {
     "openButton": "¿Qué tan listo estoy?",
@@ -239,8 +241,8 @@
     "mailtoReady": "Revisa tu aplicación de correo y envía el mensaje. Si no se abrió, puedes volver a intentarlo o escribir a hello@unbiax.com copiando los datos del formulario.",
     "mailtoRetry": "Abrir correo nuevamente",
     "sendError": "No pudimos confirmar el envío. El mensaje podría haberse enviado; para evitar duplicados, contáctanos directamente en",
-    "successTitle": "¡Mensaje Enviado!",
-    "successMessage": "¡Gracias por contactarnos! Tu mensaje ha sido enviado exitosamente. Un representante de nuestro equipo se pondrá en contacto contigo en las próximas 24 horas.",
+    "successTitle": "¡Solicitud enviada!",
+    "successMessage": "Gracias por contactarnos. El servicio de envío aceptó tu consulta. Nuestro equipo te responderá al correo que indicaste.",
     "help": "¿Necesitas ayuda inmediata?",
     "helpEmail": "Escríbenos a hello@eticpro.com",
     "response": "Respuesta Rápida",
@@ -248,7 +250,19 @@
     "consultation": "Consulta Gratuita",
     "consultationDesc": "Primera evaluación sin costo",
     "experts": "Expertos Certificados",
-    "expertsDesc": "Equipo especializado en compliance"
+    "expertsDesc": "Equipo especializado en compliance",
+    "labels": {
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "company": "Empresa",
+      "industry": "Industria (opcional)",
+      "message": "Mensaje"
+    },
+    "privacyNote": "Usaremos tus datos para responder a la consulta. El envío se procesa mediante FormSubmit, un servicio externo. No incluyas información sensible. Los campos con * son obligatorios.",
+    "invalid": "Completa los campos obligatorios e ingresa un correo válido.",
+    "sendAnother": "Enviar otra consulta",
+    "activationRequired": "El servicio de correo requiere activar el formulario. Si necesitas contactarnos ahora, escríbenos directamente a"
   },
   "faq": {
     "title": "Preguntas Frecuentes",

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import ContactForm from './ContactForm';
 
 const WHATSAPP = 'https://wa.me/56977657352';
 
@@ -33,15 +34,19 @@ const FinalCta = () => {
           </a>
         </div>
 
-        <div className="rounded-[32px] border border-slate-100 bg-white/80 p-8 shadow-[0_24px_80px_rgba(15,32,74,0.1)] sm:p-10">
-          <h3 className="mb-3 text-2xl font-bold text-slate-900">{t('finalCta.emailTitle')}</h3>
-          <p className="mb-6 text-base leading-relaxed text-slate-600">{t('finalCta.emailDescription')}</p>
+        <div className="rounded-[32px] border border-slate-100 bg-white/80 p-5 shadow-[0_24px_80px_rgba(15,32,74,0.1)] sm:p-10">
+          <h3 className="mb-3 text-2xl font-bold text-slate-900">{t('finalCta.formTitle')}</h3>
+          <p className="mb-6 text-base leading-relaxed text-slate-600">{t('finalCta.formDescription')}</p>
+          <ContactForm hideHeader />
+          <div className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
+            {t('finalCta.emailTitle')}: {' '}
           <a
             href="mailto:hello@unbiax.com"
-            className="inline-block break-all text-xl font-bold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-blue-900"
+            className="inline-block break-all font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-blue-900"
           >
             hello@unbiax.com
           </a>
+          </div>
         </div>
       </div>
     </section>

@@ -31,7 +31,9 @@
     "whatsapp": "Message us on WhatsApp",
     "emailTitle": "Contact us by email",
     "emailDescription": "Write to us to learn about Eticpro or request a demo.",
-    "pymeNote": "SME plan: pick 3 modules and scale when you need to."
+    "pymeNote": "SME plan: pick 3 modules and scale when you need to.",
+    "formTitle": "Send us a message",
+    "formDescription": "Fill in your details and tell us how we can help."
   },
   "readinessQuiz": {
     "openButton": "How ready am I?",
@@ -239,8 +241,8 @@
     "mailtoReady": "Check your email app and send the message. If it did not open, try again or write to hello@unbiax.com with the details from the form.",
     "mailtoRetry": "Open email again",
     "sendError": "We could not confirm delivery. Your message may have been sent; to avoid duplicates, contact us directly at",
-    "successTitle": "Message Sent!",
-    "successMessage": "Thank you for contacting us! Your message has been sent successfully. A representative from our team will contact you within the next 24 hours.",
+    "successTitle": "Inquiry sent!",
+    "successMessage": "Thank you for contacting us. The email service accepted your inquiry. Our team will reply to the address you provided.",
     "help": "Need immediate help?",
     "helpEmail": "Write to us at hello@eticpro.com",
     "response": "Quick Response",
@@ -248,7 +250,19 @@
     "consultation": "Free Consultation",
     "consultationDesc": "First evaluation at no cost",
     "experts": "Certified Experts",
-    "expertsDesc": "Team specialized in compliance"
+    "expertsDesc": "Team specialized in compliance",
+    "labels": {
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone",
+      "company": "Company",
+      "industry": "Industry (optional)",
+      "message": "Message"
+    },
+    "privacyNote": "We use your details to reply to your inquiry. FormSubmit, an external service, processes submissions. Avoid including sensitive information. Fields marked * are required.",
+    "invalid": "Complete the required fields and enter a valid email address.",
+    "sendAnother": "Send another message",
+    "activationRequired": "The email service requires form activation. If you need to reach us now, write directly to"
   },
   "faq": {
     "title": "Frequently Asked Questions",

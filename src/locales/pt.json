@@ -31,7 +31,9 @@
     "whatsapp": "Falar no WhatsApp",
     "emailTitle": "Entre em contato por e-mail",
     "emailDescription": "Escreva para conhecer a Eticpro ou solicitar uma demonstração.",
-    "pymeNote": "Plano PME: escolha 3 módulos e escale quando precisar."
+    "pymeNote": "Plano PME: escolha 3 módulos e escale quando precisar.",
+    "formTitle": "Envie sua mensagem",
+    "formDescription": "Preencha seus dados e conte como podemos ajudar."
   },
   "readinessQuiz": {
     "openButton": "Quão pronto estou?",
@@ -239,8 +241,8 @@
     "mailtoReady": "Confira seu aplicativo de e-mail e envie a mensagem. Se ele não abriu, tente novamente ou escreva para hello@unbiax.com com os dados do formulário.",
     "mailtoRetry": "Abrir e-mail novamente",
     "sendError": "Não foi possível confirmar o envio. Sua mensagem pode ter sido enviada; para evitar duplicações, entre em contato diretamente pelo",
-    "successTitle": "Mensagem Enviada!",
-    "successMessage": "Obrigado por entrar em contato! Sua mensagem foi enviada com sucesso. Um representante de nossa equipe entrará em contato nas próximas 24 horas.",
+    "successTitle": "Solicitação enviada!",
+    "successMessage": "Obrigado pelo contato. O serviço de envio aceitou sua solicitação. Nossa equipe responderá no e-mail informado.",
     "help": "Precisa de ajuda imediata?",
     "helpEmail": "Escreva para hello@eticpro.com",
     "response": "Resposta Rápida",
@@ -248,7 +250,19 @@
     "consultation": "Consulta Gratuita",
     "consultationDesc": "Primeira avaliação sem custo",
     "experts": "Especialistas Certificados",
-    "expertsDesc": "Equipe especializada em compliance"
+    "expertsDesc": "Equipe especializada em compliance",
+    "labels": {
+      "name": "Nome completo",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "company": "Empresa",
+      "industry": "Setor (opcional)",
+      "message": "Mensagem"
+    },
+    "privacyNote": "Usaremos seus dados para responder à consulta. O envio é processado pelo FormSubmit, um serviço externo. Evite incluir informações sensíveis. Os campos com * são obrigatórios.",
+    "invalid": "Preencha os campos obrigatórios e informe um e-mail válido.",
+    "sendAnother": "Enviar outra mensagem",
+    "activationRequired": "O serviço de e-mail requer a ativação do formulário. Se precisar falar conosco agora, escreva diretamente para"
   },
   "faq": {
     "title": "Perguntas Frequentes",

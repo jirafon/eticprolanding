@@ -6,10 +6,11 @@ jest.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key) => key }),
 }));
 
-test('shows direct email contact instead of the form', () => {
+test('shows the contact form and direct contact alternatives', () => {
   const { container } = render(<FinalCta />);
+  expect(container.querySelector('form')).not.toBeNull();
+  expect(screen.getByRole('button', { name: 'contact.sendButton' })).toBeTruthy();
   expect(screen.getByRole('link', { name: 'hello@unbiax.com' }).getAttribute('href'))
     .toBe('mailto:hello@unbiax.com');
-  expect(container.querySelector('form')).toBeNull();
   expect(screen.getByRole('link', { name: 'finalCta.whatsapp' })).toBeTruthy();
 });
