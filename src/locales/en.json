@@ -259,7 +259,7 @@
       "industry": "Industry (optional)",
       "message": "Message"
     },
-    "privacyNote": "We use your details to reply to your inquiry. FormSubmit, an external service, processes submissions. Avoid including sensitive information. Fields marked * are required.",
+    "privacyNote": "We use your details to reply to your inquiry. Eticpro's server processes submissions securely. Avoid including sensitive information. Fields marked * are required.",
     "invalid": "Complete the required fields and enter a valid email address.",
     "sendAnother": "Send another message",
     "activationRequired": "The email service requires form activation. If you need to reach us now, write directly to"

@@ -259,7 +259,7 @@
       "industry": "Setor (opcional)",
       "message": "Mensagem"
     },
-    "privacyNote": "Usaremos seus dados para responder à consulta. O envio é processado pelo FormSubmit, um serviço externo. Evite incluir informações sensíveis. Os campos com * são obrigatórios.",
+    "privacyNote": "Usaremos seus dados para responder à consulta. O servidor da Eticpro processa os envios de forma segura. Evite incluir informações sensíveis. Os campos com * são obrigatórios.",
     "invalid": "Preencha os campos obrigatórios e informe um e-mail válido.",
     "sendAnother": "Enviar outra mensagem",
     "activationRequired": "O serviço de e-mail requer a ativação do formulário. Se precisar falar conosco agora, escreva diretamente para"

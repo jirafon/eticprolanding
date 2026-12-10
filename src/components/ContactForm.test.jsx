@@ -24,7 +24,7 @@ afterEach(() => {
   delete global.fetch;
 });
 
-test.each([true, 'true'])('submits the same FormSubmit AJAX contract as Unbiax, success=%p', async (success) => {
+test.each([true, 'true'])('submits contact form to Eticpro server, success=%p', async (success) => {
   global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true, message: 'The form was submitted successfully.' }) });
   render(<ContactForm />);
   fillForm();
