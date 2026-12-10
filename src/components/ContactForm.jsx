@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { track } from '../analytics';
 
-const endpoint = 'https://formsubmit.co/ajax/hello@unbiax.com';
+const endpoint = 'https://formsubmit.co/ajax/hello@eticpro.com';
 const empty = { name: '', email: '', phone: '', company: '', industry: '', message: '', website: '' };
 const fields = [
   ['name', 'text', 'name', 120, true],
@@ -116,13 +116,13 @@ const ContactForm = ({ isFullPage = false, hideHeader = false }) => {
             {status === 'activation' && (
               <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
                 {t('contact.activationRequired')}{' '}
-                <a href="mailto:hello@unbiax.com" className="font-semibold underline">hello@unbiax.com</a>.
+                <a href="mailto:hello@eticpro.com" className="font-semibold underline">hello@eticpro.com</a>.
               </p>
             )}
             {status === 'error' && (
               <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800">
                 {t('contact.sendError')}{' '}
-                <a href="mailto:hello@unbiax.com" className="font-semibold underline">hello@unbiax.com</a>.
+                <a href="mailto:hello@eticpro.com" className="font-semibold underline">hello@eticpro.com</a>.
               </p>
             )}
             <button type="submit" disabled={isSubmitting}

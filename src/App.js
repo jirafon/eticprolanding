@@ -36,10 +36,10 @@ function App() {
         <BusinessQuestions />
         <Features />
         <Testimonial />
-        <Team />
         <BusinessContext />
         <Faq />
         <FinalCta />
+        <Team />
       </main>
       <WhatsAppButton />
       <Footer />
