@@ -8,7 +8,7 @@ El formulario de contacto de la landing (`ContactForm.jsx`) ahora usa el servido
 ```
 Landing (eticpro.com)
     ↓
-POST https://unbiax-main-server.onrender.com/api/landing-contact
+POST https://unbiax-main-server.onrender.com/utils/emailcontacto
     ↓
 Servidor eticpro (Node.js/Express)
     ↓
@@ -44,7 +44,7 @@ hello@eticpro.com
 ```javascript
 import landingContactRoutes from "./routes/landingContact.js";
 // ...
-app.use("/api/landing-contact", landingContactRoutes);
+app.use("/utils/emailcontacto", landingContactRoutes);
 ```
 
 ### 3. Variables de entorno en `.env`
@@ -62,7 +62,7 @@ PASSWORD=Polpol00-                 # Contraseña SMTP
 
 **Endpoint:**
 ```javascript
-const endpoint = 'https://unbiax-main-server.onrender.com/api/landing-contact';
+const endpoint = 'https://unbiax-main-server.onrender.com/utils/emailcontacto';
 ```
 
 **Payload enviado:**
@@ -101,7 +101,7 @@ const endpoint = 'https://unbiax-main-server.onrender.com/api/landing-contact';
 ## Prueba del endpoint
 
 ```bash
-curl -X POST "https://unbiax-main-server.onrender.com/api/landing-contact" \
+curl -X POST "https://unbiax-main-server.onrender.com/utils/emailcontacto" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Juan Pérez",
@@ -116,7 +116,7 @@ curl -X POST "https://unbiax-main-server.onrender.com/api/landing-contact" \
 ## Despliegue
 
 1. **Servidor backend:** Render (unbiax-main-server.onrender.com)
-   - El endpoint `/api/landing-contact` debe estar disponible y funcionando
+   - El endpoint `/utils/emailcontacto` debe estar disponible y funcionando
    - Variables de entorno configuradas en Render
 
 2. **Landing frontend:** Estática en Render o similar

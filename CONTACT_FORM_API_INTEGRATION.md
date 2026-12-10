@@ -7,7 +7,7 @@ El formulario de contacto ha sido actualizado para conectarse directamente al se
 ### Cambios realizados
 
 1. **ContactForm.jsx**
-   - Cambio del endpoint: ahora usa `${REACT_APP_ETICPRO_API_URL}/api/landing-contact`
+   - Cambio del endpoint: ahora usa `${REACT_APP_ETICPRO_API_URL}/utils/emailcontacto`
    - El endpoint se configura mediante variable de entorno
    - Validación completa de campos
    - Deshabilita el botón mientras se procesa
